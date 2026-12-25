@@ -29,10 +29,11 @@ export default function Dashboard() {
 
   return (
     <section>
-      <header className="page-header">
+      <header className="page-header dashboard-header">
         <div>
-          <h1>Dashboard</h1>
-          <p className="page-subtitle">Welcome back. Here is the current state of your organisation.</p>
+          <p className="page-eyebrow">{new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p>
+          <h1>Welcome back 👋</h1>
+          <p className="page-subtitle">Here is the current state of your organisation, straight from MongoDB.</p>
         </div>
         <Link className="btn btn-primary" to="/employees/new">+ Add Employee</Link>
       </header>
@@ -44,8 +45,15 @@ export default function Dashboard() {
       {!loading && !error && stats && (
         <>
           <div className="stat-grid">
-            <StatCard icon="👥" label="Total Employees" value={stats.totalEmployees} hint="Records stored in MongoDB" />
-            <StatCard icon="🗂" label="Total Departments" value={stats.totalDepartments} hint="Derived from employee records" />
+            <StatCard icon="👥" label="Total Employees" value={stats.totalEmployees} hint="Records stored in MongoDB" accent="accent-indigo" />
+            <StatCard icon="🗂" label="Total Departments" value={stats.totalDepartments} hint="Derived from employee records" accent="accent-sky" />
+            <StatCard
+              icon="⭐"
+              label="Largest Department"
+              value={stats.departments.length ? stats.departments[0].department : '—'}
+              hint={stats.departments.length ? `${stats.departments[0].count} employees` : 'No records yet'}
+              accent="accent-amber"
+            />
           </div>
 
           <div className="card">

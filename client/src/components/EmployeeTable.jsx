@@ -4,6 +4,22 @@ import { formatDate } from '../services/validation.js';
 
 const COLUMNS = ['Name', 'Email', 'Phone', 'Department', 'Designation', 'Joining Date', 'Actions'];
 
+const initials = (name) =>
+  name
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join('');
+
+const AVATAR_TONES = ['tone-a', 'tone-b', 'tone-c', 'tone-d', 'tone-e'];
+
+const toneFor = (id) => {
+  let sum = 0;
+  for (let i = 0; i < id.length; i += 1) sum += id.charCodeAt(i);
+  return AVATAR_TONES[sum % AVATAR_TONES.length];
+};
+
 export default function EmployeeTable({ employees, onDelete }) {
   return (
     <div className="table-wrapper">
@@ -21,9 +37,14 @@ export default function EmployeeTable({ employees, onDelete }) {
           {employees.map((employee) => (
             <tr key={employee._id}>
               <td data-label="Name">
-                <Link className="table-name" to={`/employees/${employee._id}`}>
-                  {employee.name}
-                </Link>
+                <div className="name-cell">
+                  <span className={`avatar ${toneFor(employee._id)}`} aria-hidden="true">
+                    {initials(employee.name)}
+                  </span>
+                  <Link className="table-name" to={`/employees/${employee._id}`}>
+                    {employee.name}
+                  </Link>
+                </div>
               </td>
               <td data-label="Email">{employee.email}</td>
               <td data-label="Phone">{employee.phone}</td>
