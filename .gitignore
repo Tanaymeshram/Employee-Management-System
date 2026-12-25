@@ -1,25 +1,20 @@
 # Dependencies
 node_modules/
 
-# Environment files with secrets (keep the .example templates)
+# Environment files — only .env.example files are tracked
 .env
 .env.*
 !.env.example
 
-# Builds
-frontend/dist/
+# Production build
+client/dist/
 
 # Logs
 npm-debug.log*
-yarn-error.log*
 *.log
 
-# Editor / OS noise
+# Editor / OS
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
-
-# Leftovers from the old client/ and server/ folder names (local only)
-client/
-server/

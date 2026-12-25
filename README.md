@@ -9,7 +9,7 @@ A full-stack HR admin dashboard for managing employee records.
 
 | Criterion | How it is met |
 |-----------|--------------|
-| **Separate `frontend` / `backend` folders** | `frontend/` holds all React/Vite code; `backend/` holds the Express API, Mongoose model, routes, controllers and middleware — zero overlap. |
+| **Separate `client` / `server` folders** | `client/` holds all React/Vite code; `server/` holds the Express API, Mongoose model, routes, controllers and middleware — zero overlap. |
 | **Proper error handling & HTTP status codes** | Every API route returns `200`, `201`, `400`, `404`, or `500` with a JSON body. A central error middleware catches Mongoose `ValidationError`, duplicate-key `11000`, `CastError` (bad ObjectId), and unhandled exceptions. Unknown routes get a JSON `404`. |
 | **Input validation — frontend & backend** | Frontend: validates all 6 fields before the network call, shows inline red errors and green "looks good" hints, and displays an error-summary banner. Backend: re-validates independently (the two layers use the same rules), returns `400` with per-field error objects. Neither layer trusts the other. |
 | **Responsive layout (mobile / tablet / desktop)** | Desktop → sortable table. Mobile (≤ 700 px) → table disappears, replaced by employee cards. Sidebar collapses to a hamburger on ≤ 820 px. Forms go single-column on small screens. All tested at 400 px, 768 px and 1280 px. |
@@ -21,7 +21,7 @@ A full-stack HR admin dashboard for managing employee records.
 
 ```
 Employee-Management-System/
-├── frontend/                   ← React 18 + Vite (all UI code)
+├── client/                   ← React 18 + Vite (all UI code)
 │   ├── src/
 │   │   ├── assets/             styles.css  (single global stylesheet)
 │   │   ├── components/         Sidebar · EmployeeTable · StatCard
@@ -34,7 +34,7 @@ Employee-Management-System/
 │   ├── .env.example
 │   └── package.json
 │
-├── backend/                    ← Node.js + Express + Mongoose (all API code)
+├── server/                    ← Node.js + Express + Mongoose (all API code)
 │   ├── config/db.js            MongoDB connection
 │   ├── controllers/            employeeController.js — all 6 route handlers
 │   ├── middleware/             errorHandler.js — central error + asyncHandler
@@ -71,7 +71,7 @@ cd Employee-Management-System
 ### 2 — Backend setup
 
 ```bash
-cd backend
+cd server
 npm install
 ```
 
@@ -85,7 +85,7 @@ Copy-Item .env.example .env
 cp .env.example .env
 ```
 
-Open `backend/.env` and set your values (see **Environment Variables** below).
+Open `server/.env` and set your values (see **Environment Variables** below).
 
 Start the API server:
 
@@ -103,7 +103,7 @@ Verify: `GET http://localhost:5000/api/health` → `{ "database": "connected" }`
 Open a second terminal:
 
 ```bash
-cd frontend
+cd client
 npm install
 npm run dev
 ```
@@ -125,7 +125,7 @@ Vite proxies every `/api/*` request to the backend — no CORS issues in develop
 mongodb+srv://youruser:yourpassword@cluster0.xxxxx.mongodb.net/employees?retryWrites=true&w=majority
 ```
 
-6. Paste this string as `MONGO_URI` in `backend/.env`.
+6. Paste this string as `MONGO_URI` in `server/.env`.
 
 > The connection string is **never committed**. `.gitignore` excludes `.env` files, and only `.env.example` (no secrets) is tracked.
 
@@ -133,7 +133,7 @@ mongodb+srv://youruser:yourpassword@cluster0.xxxxx.mongodb.net/employees?retryWr
 
 ## Environment Variables
 
-### `backend/.env`
+### `server/.env`
 
 | Variable | Required | Description | Example |
 |----------|----------|-------------|---------|
@@ -141,7 +141,7 @@ mongodb+srv://youruser:yourpassword@cluster0.xxxxx.mongodb.net/employees?retryWr
 | `PORT` | optional | Port for the API (default 5000) | `5000` |
 | `CLIENT_ORIGIN` | optional | Allowed CORS origin | `http://localhost:5173` |
 
-### `frontend/.env` *(optional)*
+### `client/.env` *(optional)*
 
 | Variable | Description | Example |
 |----------|-------------|---------|
@@ -155,14 +155,14 @@ Leave `VITE_API_URL` empty in development — the Vite proxy handles routing.
 
 | Command | Directory | Purpose |
 |---------|-----------|---------|
-| `npm install` | `backend` | Install backend dependencies |
-| `npm run dev` | `backend` | Start API (development) |
-| `npm start` | `backend` | Start API (production) |
-| `npm test` | `backend` | Run 27-case API integration suite |
-| `npm install` | `frontend` | Install frontend dependencies |
-| `npm run dev` | `frontend` | Start Vite dev server |
-| `npm run build` | `frontend` | Build production bundle → `frontend/dist` |
-| `npm run preview`| `frontend` | Preview the production build locally |
+| `npm install` | `server` | Install backend dependencies |
+| `npm run dev` | `server` | Start API (development) |
+| `npm start` | `server` | Start API (production) |
+| `npm test` | `server` | Run 27-case API integration suite |
+| `npm install` | `client` | Install frontend dependencies |
+| `npm run dev` | `client` | Start Vite dev server |
+| `npm run build` | `client` | Build production bundle → `client/dist` |
+| `npm run preview`| `client` | Preview the production build locally |
 
 ---
 
@@ -227,15 +227,16 @@ Both layers enforce the same rules independently.
 ## Deployment (Render)
 
 **Backend (Web Service)**
-- Root directory: `backend`
+- Root directory: `server`
 - Build command: `npm install`
 - Start command: `npm start`
 - Env vars: `MONGO_URI`, `PORT=5000`, `CLIENT_ORIGIN=<frontend-url>`
 
 **Frontend (Static Site)**
-- Root directory: `frontend`
+- Root directory: `client`
 - Build command: `npm install && npm run build`
 - Publish directory: `dist`
 - Env vars: `VITE_API_URL=https://<api-service>.onrender.com/api`
 
 Also add your Render service's outbound IPs (or `0.0.0.0/0`) to Atlas Network Access.
+

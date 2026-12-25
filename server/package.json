@@ -1,5 +1,5 @@
 {
-  "name": "ems-backend",
+  "name": "ems-server",
   "version": "1.0.0",
   "private": true,
   "description": "REST API for the Employee Management System (Node.js, Express, MongoDB/Mongoose)",
@@ -21,3 +21,4 @@
     "supertest": "^7.0.3"
   }
 }
+
