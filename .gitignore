@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Environment files with secrets (keep the .example templates)
+.env
+.env.*
+!.env.example
+
+# Builds
+client/dist/
+client/node_modules/
+
+# Logs
+npm-debug.log*
+yarn-error.log*
+*.log
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
