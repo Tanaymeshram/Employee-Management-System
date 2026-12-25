@@ -1,0 +1,26 @@
+services:
+  # ── Backend (Web Service) ─────────────────────────────────────────
+  - type: web
+    name: ems-server
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false          # set manually in Render dashboard
+      - key: CLIENT_ORIGIN
+        sync: false          # set to frontend URL after deploy
+
+  # ── Frontend (Static Site) ────────────────────────────────────────
+  - type: web
+    name: ems-client
+    runtime: static
+    rootDir: client
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false          # set to backend URL + /api after deploy

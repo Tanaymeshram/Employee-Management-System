@@ -10,7 +10,13 @@ const app = express();
 
 const clientOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
 
-app.use(cors({ origin: process.env.CLIENT_ORIGIN === '*' ? true : clientOrigin.split(',') }));
+// In production CLIENT_ORIGIN is set to the Render frontend URL.
+// During development it defaults to localhost:5173.
+const corsOrigin = !clientOrigin || clientOrigin === '*'
+  ? true
+  : clientOrigin.split(',').map((o) => o.trim());
+
+app.use(cors({ origin: corsOrigin, credentials: true }));
 app.use(express.json({ limit: '100kb' }));
 app.use(express.urlencoded({ extended: true }));
 
