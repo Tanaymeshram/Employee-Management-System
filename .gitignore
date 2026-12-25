@@ -7,8 +7,7 @@ node_modules/
 !.env.example
 
 # Builds
-client/dist/
-client/node_modules/
+frontend/dist/
 
 # Logs
 npm-debug.log*
@@ -20,3 +19,7 @@ yarn-error.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Leftovers from the old client/ and server/ folder names (local only)
+client/
+server/

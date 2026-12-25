@@ -50,7 +50,7 @@ delete workflows.
 ```
 employee-management-system/
 │
-├── client/
+├── frontend/
 │   ├── src/
 │   │   ├── assets/            # Global stylesheet
 │   │   ├── components/        # Sidebar, table, modal, toasts, states, cards
@@ -63,7 +63,7 @@ employee-management-system/
 │   ├── package.json
 │   └── .env.example
 │
-├── server/
+├── backend/
 │   ├── config/                 # MongoDB connection
 │   ├── controllers/            # Employee CRUD, search, filter, stats
 │   ├── middleware/             # Async handler and central error handler
@@ -97,7 +97,7 @@ cd Employee-Management-System-MERN
 1. Install dependencies:
 
    ```bash
-   cd server
+   cd backend
    npm install
    ```
 
@@ -133,7 +133,7 @@ cd Employee-Management-System-MERN
    mongodb+srv://myuser:mypassword@cluster0.xxxxx.mongodb.net/employees?retryWrites=true&w=majority
    ```
 
-6. Put the string in `server/.env` as `MONGO_URI`. Never commit `.env`; the repository
+6. Put the string in `backend/.env` as `MONGO_URI`. Never commit `.env`; the repository
    contains `.env.example` only, and `.gitignore` excludes all `.env*` files.
 
 No credentials are hardcoded anywhere in the code, and the frontend only talks to the
@@ -142,7 +142,7 @@ backend, so the connection string never reaches the browser bundle.
 ## Frontend Setup
 
 ```bash
-cd client
+cd frontend
 npm install
 npm run dev
 ```
@@ -152,7 +152,7 @@ The React app runs at `http://localhost:5173`. During development Vite proxies e
 
 ## Environment Variables
 
-### `server/.env`
+### `backend/.env`
 
 | Variable | Description | Example |
 | --- | --- | --- |
@@ -160,7 +160,7 @@ The React app runs at `http://localhost:5173`. During development Vite proxies e
 | `MONGO_URI` | MongoDB Atlas connection string | `mongodb+srv://user:pass@cluster/employees` |
 | `CLIENT_ORIGIN` | Optional comma-separated allowed origins for CORS | `http://localhost:5173` |
 
-### `client/.env` (optional)
+### `frontend/.env` (optional)
 
 | Variable | Description | Example |
 | --- | --- | --- |
@@ -173,13 +173,13 @@ which is what the development proxy and same-origin production deployments use.
 
 | Command | Where | Purpose |
 | --- | --- | --- |
-| `npm install` | `server` and `client` | Install dependencies |
-| `npm run dev` | `server` | Start the API with file watching |
-| `npm start` | `server` | Start the API |
-| `npm test` | `server` | Run the 27-case API integration suite |
-| `npm run dev` | `client` | Start the Vite development server |
-| `npm run build` | `client` | Build the production bundle into `client/dist` |
-| `npm run preview` | `client` | Serve the production build locally |
+| `npm install` | `backend` and `frontend` | Install dependencies |
+| `npm run dev` | `backend` | Start the API with file watching |
+| `npm start` | `backend` | Start the API |
+| `npm test` | `backend` | Run the 27-case API integration suite |
+| `npm run dev` | `frontend` | Start the Vite development server |
+| `npm run build` | `frontend` | Build the production bundle into `frontend/dist` |
+| `npm run preview` | `frontend` | Serve the production build locally |
 
 ## API Documentation
 
@@ -276,7 +276,7 @@ Liveness and database connection probe. Returns `200` with a `database` field of
 
 ## Testing
 
-The backend ships with an integration suite (`server/test/api.test.js`) that starts a real
+The backend ships with an integration suite (`backend/test/api.test.js`) that starts a real
 in-memory MongoDB, connects Mongoose to it, and exercises the Express app with Supertest.
 It covers:
 
@@ -293,7 +293,7 @@ It covers:
 Run it with:
 
 ```bash
-cd server
+cd backend
 npm test
 ```
 
@@ -305,13 +305,13 @@ read, update and delete requests to the Express API.
 
 ## Deployment
 
-The frontend is configured for production builds (`npm run build` produces `client/dist`)
+The frontend is configured for production builds (`npm run build` produces `frontend/dist`)
 and the backend reads `PORT` and `MONGO_URI` from environment variables only.
 
 ### Option A — Render (recommended)
 
 1. **Backend (Web Service)**
-   - Root directory: `server`
+   - Root directory: `backend`
    - Build command: `npm install`
    - Start command: `npm start`
    - Environment: `MONGO_URI` (Atlas string), `PORT=5000`, `CLIENT_ORIGIN` set to your
@@ -319,7 +319,7 @@ and the backend reads `PORT` and `MONGO_URI` from environment variables only.
      or allow `0.0.0.0/0` for the database user.
 
 2. **Frontend (Static Site)**
-   - Root directory: `client`
+   - Root directory: `frontend`
    - Build command: `npm install && npm run build`
    - Publish directory: `dist`
    - Environment: `VITE_API_URL=https://<your-api-service>.onrender.com/api`
@@ -328,13 +328,13 @@ and the backend reads `PORT` and `MONGO_URI` from environment variables only.
 
 ### Option B — Single host
 
-Serve `client/dist` statically from Express and keep the API under `/api`, or deploy the
+Serve `frontend/dist` statically from Express and keep the API under `/api`, or deploy the
 frontend to any static host (Netlify, Vercel) and set `VITE_API_URL` to the API base URL.
 Enable CORS on the backend with `CLIENT_ORIGIN` if the origins differ.
 
 ## Security Notes
 
-- The Atlas connection string lives only in `server/.env`, which `.gitignore` excludes.
+- The Atlas connection string lives only in `backend/.env`, which `.gitignore` excludes.
 - `.env.example` files document the required variables without secrets.
 - Search input is escaped before being compiled into a MongoDB `$regex`, so users cannot
   inject regex operators.
