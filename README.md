@@ -226,17 +226,35 @@ Both layers enforce the same rules independently.
 
 ## Deployment (Render)
 
-**Backend (Web Service)**
-- Root directory: `server`
-- Build command: `npm install`
-- Start command: `npm start`
-- Env vars: `MONGO_URI`, `PORT=5000`, `CLIENT_ORIGIN=<frontend-url>`
+## Deployment
 
-**Frontend (Static Site)**
-- Root directory: `client`
-- Build command: `npm install && npm run build`
-- Publish directory: `dist`
-- Env vars: `VITE_API_URL=https://<api-service>.onrender.com/api`
+The Employee Management System uses a hybrid deployment architecture.
 
-Also add your Render service's outbound IPs (or `0.0.0.0/0`) to Atlas Network Access.
+### Frontend – Render (Static Site)
+- **Platform:** Render
+- **Root Directory:** `client`
+- **Build Command:** `npm install && npm run build`
+- **Publish Directory:** `dist`
+- **Hosting:** Render Static Site
+
+### Backend – Base44 (Backend as a Service)
+- **Platform:** Base44
+- **Backend Hosting:** Base44 Cloud
+- **Database:** Base44 Managed Database
+- **Authentication:** Base44 Authentication
+- **Backend Functions:** Base44 Cloud Functions
+- **Integration:** Base44 JavaScript SDK
+
+### Live Application
+https://refreshing-empower-hr-flow.base44.app
+
+### Project Repository
+https://github.com/Tanaymeshram/Employee-Management-System
+
+**Note:** The frontend communicates with Base44's managed backend through the Base44 SDK. No separate Express server or MongoDB connection string is required when using Base44 as the backend.
+
+
+
+
+
 
